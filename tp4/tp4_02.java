@@ -313,6 +313,38 @@ class LeitorCsv {
  * Questao 2 do TP4: ordenacao parcial por insercao.
  */
 public class tp4_02 {
+
+    /**
+     * Converte o texto lido em inteiro. Texto vazio ou que nao e numero vale
+     * zero (regra 8 do TP1).
+     * @param s texto lido
+     * @return o numero, ou 0 se o texto for vazio ou nao for numero
+     */
+    public static int lerInt(String s){
+        int resp = 0;
+        boolean numero = s.length() > 0;
+        int inicio = 0;
+
+        if(numero == true && s.charAt(0) == '-'){
+            inicio = 1;
+
+            if(s.length() == 1){
+                numero = false;
+            }
+        }
+
+        for(int i = inicio; i < s.length() && numero == true; i++){
+            if(s.charAt(i) < '0' || s.charAt(i) > '9'){
+                numero = false;
+            }
+        }
+
+        if(numero == true){
+            resp = Integer.parseInt(s);
+        }
+
+        return resp;
+    }
     /**
      * Converte uma letra maiuscula na minuscula correspondente e devolve
      * qualquer outro caractere inalterado.
@@ -411,7 +443,7 @@ public class tp4_02 {
                 break;
             }
             
-            int idPesq = Integer.parseInt(entrada);
+            int idPesq = lerInt(entrada);
             
             for(int i = 0; i < frota.length; i++){
                 if(frota[i].getId() == idPesq){

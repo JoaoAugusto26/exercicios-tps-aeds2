@@ -414,6 +414,38 @@ class Pilha {
 public class tp2_12 {
 
     /**
+     * Converte o texto lido em inteiro. Texto vazio ou que nao e numero vale
+     * zero (regra 8 do TP1).
+     * @param s texto lido
+     * @return o numero, ou 0 se o texto for vazio ou nao for numero
+     */
+    public static int lerInt(String s){
+        int resp = 0;
+        boolean numero = s.length() > 0;
+        int inicio = 0;
+
+        if(numero == true && s.charAt(0) == '-'){
+            inicio = 1;
+
+            if(s.length() == 1){
+                numero = false;
+            }
+        }
+
+        for(int i = inicio; i < s.length() && numero == true; i++){
+            if(s.charAt(i) < '0' || s.charAt(i) > '9'){
+                numero = false;
+            }
+        }
+
+        if(numero == true){
+            resp = Integer.parseInt(s);
+        }
+
+        return resp;
+    }
+
+    /**
      * Localiza um veiculo do dataset pelo id, com pesquisa sequencial.
      * @param frota vetor com todos os veiculos lidos do arquivo
      * @param id identificador procurado
@@ -467,13 +499,18 @@ public class tp2_12 {
                 break;
             }
 
-            pilha.empilhar(procurar(frota, Integer.parseInt(entrada)));
+            Veiculo veic = procurar(frota, lerInt(entrada));
+
+            // so insere se o id existir no CSV
+            if(veic != null){
+                pilha.empilhar(veic);
+            }
         }
 
         int numComandos = 0;
 
         if(leitor.hasNextLine() == true){
-            numComandos = Integer.parseInt(leitor.nextLine());
+            numComandos = lerInt(leitor.nextLine());
         }
 
         for(int i = 0; i < numComandos && leitor.hasNextLine() == true; i++){
@@ -481,7 +518,12 @@ public class tp2_12 {
             String comando = partes[0];
 
             if(comando.equals("I") == true){
-                pilha.empilhar(procurar(frota, Integer.parseInt(partes[1])));
+                Veiculo veic = procurar(frota, lerInt(partes[1]));
+
+                // so insere se o id existir no CSV
+                if(veic != null){
+                    pilha.empilhar(veic);
+                }
             } else if(comando.equals("R") == true){
                 if(pilha.vazia() == false){
                     mostrarRem(pilha.desempilhar());
